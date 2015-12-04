@@ -138,8 +138,78 @@ You will see the following iOS app console output (the `notify.py` console outpu
 
 Results of experimentation show that an when an iOS app is in the background and processes a remote push notification:
 - ** 30 seconds ** for `UIApplicationDelegate -> application:didReceiveRemoteNotification:fetchCompletionHandler:`
-- ** 
+- ** 40 seconds ** shared repeated calls to `NSURLConnectionDownloadDelegate ->onnection:didWriteData:totalBytesWritten:expectedTotalBytes:` up to but not including the last call
+- ** 15 seconds ** for last last call to  `NSURLConnectionDownloadDelegate ->onnection:didWriteData:totalBytesWritten:expectedTotalBytes:`
+- **180 seconds ** for call to `NSURLConnectionDownloadDelegate -> connectionDidFinishDownloading:destinationURL`
 
-If the app processes the remote push notification in the foreground OR is launched when the user taps on a remote push notification in the iOS notification center, then the app's user interface is updated with a new status and a string version of the notification:
+Results of experimentation when the application is launched by a remote push notification different results:
+- ** Infinite ** in total for call to `UIApplicationDelegate -> application:didFinishLaunchingWithOptions:`
+- ** Infinite ** in total for call to `UIApplicationDelegate -> application:didReceiveRemoteNotification:fetchCompletionHandler:`
+- ** 40 seconds ** shared repeated calls to `NSURLConnectionDownloadDelegate ->onnection:didWriteData:totalBytesWritten:expectedTotalBytes:` up to but not including the last call
+- ** 15 seconds ** for last last call to  `NSURLConnectionDownloadDelegate ->onnection:didWriteData:totalBytesWritten:expectedTotalBytes:`
+- **180 seconds ** for call to `NSURLConnectionDownloadDelegate -> connectionDidFinishDownloading:destinationURL`
 
-<img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskRemoteNotificationExample/ScreenshotIII.png" height=500/>
+as evidenced by the following console output:
+
+    Dec 4 15:53:38 Crealock Newsstand[1292] <Warning>: -[AppDelegate application:didFinishLaunchingWithOptions:]: [Background]:Infinite, LAUNCH OPTIONS = {
+	    UIApplicationLaunchOptionsRemoteNotificationKey =     {
+	        aps =         {
+	            alert = "Watson, come here I need you.";
+	            badge = 1;
+	            "content-available" = 1;
+	        };
+	    };
+	}
+    Dec  4 15:53:38 Crealock Newsstand[1292] <Warning>: -[AppDelegate application:didReceiveRemoteNotification:fetchCompletionHandler:]: [Background]:Infinite, {
+	    aps =     {
+	        alert = "Watson, come here I need you.";
+	        badge = 1;
+	        "content-available" = 1;
+	    };
+	}
+    Dec  4 15:53:38 Crealock Newsstand[1292] <Warning>: -[AppDelegate doBackgroundDownload]: [Background]:Infinite
+    Dec  4 15:53:38 Crealock Newsstand[1292] <Warning>: NOTE: REMINDSMA not using NSSearchPathForDirectoriesInDomains
+    Dec  4 15:53:38 Crealock Newsstand[1292] <Warning>: __26-[Publisher getIssuesList]_block_invoke: list of issues: (
+	        {
+	        Content = "http://www.viggiosoft.com/media/data/blog/newsstand/magazine-0.pdf";
+	        Cover = "http://www.viggiosoft.com/media/data/blog/newsstand/magazine-0.png";
+	        Date = "2011-10-01 06:00:00 +0000";
+	        Name = "Magazine-0";
+	        Title = "Magazine Issue 0";
+	    },
+	        {
+	        Content = "http://www.viggiosoft.com/media/data/blog/newsstand/magazine-1.pdf";
+	        Cover = "http://www.viggiosoft.com/media/data/blog/newsstand/magazine-1.png";
+	        Date = "2011-10-15 06:00:00 +0000";
+	        Name = "Magazine-1";
+	        Title = "Magazine Issue 1";
+	    },
+	        {
+	        Content = "http://www.viggiosoft.com/media/data/blog/newsstand/magazine-2.pdf";
+	        Cover = "http://www.viggiosoft.com/media/data/blog/newsstand/magazine-2.png";
+	        Date = "2011-11-01 07:00:00 +0000";
+	        Name = "Magazine-2";
+	        Title = "Magazine Issue 2";
+	    },
+	        {
+	        Content = "http://www.viggiosoft.com/media/data/blog/newsstand/magazine-3.pdf";
+	        Cover = "http://www.viggiosoft.com/media/data/blog/newsstand/magazine-3.png";
+	        Date = "2011-11-15 07:00:00 +0000";
+	        Name = "Magazine-3";
+	        Title = "Magazine Issue 3";
+	    },
+	        {
+	        Content = "http://www.viggiosoft.com/media/data/blog/newsstand/magazine-4.pdf";
+	        Cover = "http://www.viggiosoft.com/media/data/blog/newsstand/magazine-4.png";
+	        Date = "2011-12-01 07:00:00 +0000";
+	        Name = "Magazine-4";
+	        Title = "Magazine Issue 4";
+	    }
+	)
+    Dec  4 15:53:38 Crealock nsurlsessiond[119] <Warning>: tcp_connection_set_timeframe Using minimum duration of 1 minute.
+    Dec  4 15:53:39 Crealock Newsstand[1292] <Warning>: -[StoreViewController connection:didWriteData:totalBytesWritten:expectedTotalBytes:]: [Background]:38.797776(s),  downloaded [1569632] bytes of [20425452] or 0.077 percent
+    Dec  4 15:53:39 Crealock Newsstand[1292] <Warning>: -[AppDelegate application:didRegisterForRemoteNotificationsWithDeviceToken:]: [Background]:38.762768(s), registered with device token: 85488af12fe8c717d4fb5c83a7cd6fd341fde4a1832cdff4073ccde1628023d1
+    Dec  4 15:53:39 Crealock Newsstand[1292] <Warning>: -[StoreViewController connection:didWriteData:totalBytesWritten:expectedTotalBytes:]: [Background]:38.406192(s),  downloaded [3136592] bytes of [20425452] or 0.154 percent
+    Dec  4 15:53:46 Crealock Newsstand[1292] <Warning>: -[StoreViewController connection:didWriteData:totalBytesWritten:expectedTotalBytes:]: [Background]:14.802313(s),  downloaded [20425452] bytes of [20425452] or 1.000 percent
+    Dec  4 15:53:46 Crealock Newsstand[1292] <Warning>: -[StoreViewController connectionDidFinishDownloading:destinationURL:]: [Background]:179.786269(s), download complete... file is being copied to /var/mobile/Containers/Data/Application/6FDE9755-91DF-4351-B591-E0934D92BBFA/Library/Caches/Newsstand/66CF31CD-0E1F-467B-AAE9-EF7EA82A498C/magazine.pdf
+    Dec  4 15:53:46 Crealock Newsstand[1292] <Warning>: -[StoreViewController connectionDidFinishDownloading:destinationURL:]: Error copying file from file:///private/var/mobile/Containers/Data/Application/6FDE9755-91DF-4351-B591-E0934D92BBFA/Library/Caches/bgdl-1292-c94d250c054bd6eb.pdf to /var/mobile/Containers/Data/Application/6FDE9755-91DF-4351-B591-E0934D92BBFA/Library/Caches/Newsstand/66CF31CD-0E1F-467B-AAE9-EF7EA82A498C/magazine.pdf
