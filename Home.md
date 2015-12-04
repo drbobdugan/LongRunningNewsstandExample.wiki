@@ -143,11 +143,11 @@ Results of experimentation show that an when an iOS app is in the background and
 - **180 seconds ** for call to `NSURLConnectionDownloadDelegate -> connectionDidFinishDownloading:destinationURL`
 
 Results of experimentation when the application is launched by a remote push notification different results:
-- ** Infinite ** in total for call to `UIApplicationDelegate -> application:didFinishLaunchingWithOptions:`
-- ** Infinite ** in total for call to `UIApplicationDelegate -> application:didReceiveRemoteNotification:fetchCompletionHandler:`
-- ** 40 seconds ** shared repeated calls to `NSURLConnectionDownloadDelegate ->onnection:didWriteData:totalBytesWritten:expectedTotalBytes:` up to but not including the last call
-- ** 15 seconds ** for last last call to  `NSURLConnectionDownloadDelegate ->onnection:didWriteData:totalBytesWritten:expectedTotalBytes:`
-- **180 seconds ** for call to `NSURLConnectionDownloadDelegate -> connectionDidFinishDownloading:destinationURL`
+- **Infinite** in total for call to `UIApplicationDelegate -> application:didFinishLaunchingWithOptions:`
+- **Infinite** in total for call to `UIApplicationDelegate -> application:didReceiveRemoteNotification:fetchCompletionHandler:`
+- **40 seconds** shared repeated calls to `NSURLConnectionDownloadDelegate ->onnection:didWriteData:totalBytesWritten:expectedTotalBytes:` up to but not including the last call
+- **15 seconds** for last last call to  `NSURLConnectionDownloadDelegate ->onnection:didWriteData:totalBytesWritten:expectedTotalBytes:`
+- **180 seconds** for call to `NSURLConnectionDownloadDelegate -> connectionDidFinishDownloading:destinationURL`
 
 as evidenced by the following console output:
 
