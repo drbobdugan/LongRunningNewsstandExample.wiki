@@ -54,9 +54,46 @@ The xcode project should be imported into xcode and can be run from xcode (lots 
 
 In addition the following output will appear in the console:
 
-    2015-11-23 16:42:33.569 LongRunningTaskRemoteNotificationExample[530:181891] -[AppDelegate application:didFinishLaunchingWithOptions:]
-    2015-11-23 16:42:33.618 LongRunningTaskRemoteNotificationExample[530:181891] -[AppDelegate application:didRegisterForRemoteNotificationsWithDeviceToken:]: Copy this token to your server: <7a82c036 1064752f f1c0ba39 a1c1c109 91832ea4 402e6933 1dcfa8d8 bd244fd9>
-    2015-11-23 16:42:33.620 LongRunningTaskRemoteNotificationExample[530:181891] -[AppDelegate applicationDidBecomeActive:]
+    2015-12-04 13:44:21.535 Newsstand[1055:39602] -[AppDelegate application:didFinishLaunchingWithOptions:]: [Inactive]:Infinite, LAUNCH OPTIONS = (null)
+    2015-12-04 13:44:21.717 Newsstand[1055:39602] -[AppDelegate applicationDidBecomeActive:]: [Active]:Infinite
+    2015-12-04 13:44:21.725 Newsstand[1055:39602] -[AppDelegate application:didRegisterForRemoteNotificationsWithDeviceToken:]: [Active]:Infinite, registered with device token: 85488af12fe8c717d4fb5c83a7cd6fd341fde4a1832cdff4073ccde1628023d1
+    2015-12-04 13:44:22.234 Newsstand[1055:39703] __26-[Publisher getIssuesList]_block_invoke: list of issues: (
+            {
+            Content = "http://www.viggiosoft.com/media/data/blog/newsstand/magazine-0.pdf";
+            Cover = "http://www.viggiosoft.com/media/data/blog/newsstand/magazine-0.png";
+            Date = "2011-10-01 06:00:00 +0000";
+            Name = "Magazine-0";
+            Title = "Magazine Issue 0";
+            },
+            {
+            Content = "http://www.viggiosoft.com/media/data/blog/newsstand/magazine-1.pdf";
+            Cover = "http://www.viggiosoft.com/media/data/blog/newsstand/magazine-1.png";
+            Date = "2011-10-15 06:00:00 +0000";
+            Name = "Magazine-1";
+            Title = "Magazine Issue 1";
+            },
+           {
+           Content = "http://www.viggiosoft.com/media/data/blog/newsstand/magazine-2.pdf";
+           Cover = "http://www.viggiosoft.com/media/data/blog/newsstand/magazine-2.png";
+           Date = "2011-11-01 07:00:00 +0000";
+           Name = "Magazine-2";
+           Title = "Magazine Issue 2";
+           },
+          {
+          Content = "http://www.viggiosoft.com/media/data/blog/newsstand/magazine-3.pdf";
+          Cover = "http://www.viggiosoft.com/media/data/blog/newsstand/magazine-3.png";
+          Date = "2011-11-15 07:00:00 +0000";
+          Name = "Magazine-3";
+          Title = "Magazine Issue 3";
+          },
+         {
+         Content = "http://www.viggiosoft.com/media/data/blog/newsstand/magazine-4.pdf";
+         Cover = "http://www.viggiosoft.com/media/data/blog/newsstand/magazine-4.png";
+         Date = "2011-12-01 07:00:00 +0000";
+         Name = "Magazine-4";
+         Title = "Magazine Issue 4";
+         }
+    )
 
 Now follow these steps:
 - copy and paste the token displayed to the variable `token_hex` in the webserver program `notify.py`
