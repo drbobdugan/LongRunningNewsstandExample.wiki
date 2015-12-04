@@ -137,10 +137,10 @@ You will see the following iOS app console output (the `notify.py` console outpu
     2015-12-04 14:08:47.041 Newsstand[1055:39602] -[StoreViewController connectionDidFinishDownloading:destinationURL:]: [Background]:179.785491(s), download complete... file is being copied to /var/mobile/Containers/Data/Application/CCD974ED-F53D-420D-BA19-F885ED0466DE/Library/Caches/Newsstand/34BEF518-8B72-4CE3-89DE-66AE7F89EB57/magazine.pdf
 
 Results of experimentation show that an when an iOS app is in the background and processes a remote push notification:
-- ** 30 seconds ** for `UIApplicationDelegate -> application:didReceiveRemoteNotification:fetchCompletionHandler:`
-- ** 40 seconds ** shared repeated calls to `NSURLConnectionDownloadDelegate ->onnection:didWriteData:totalBytesWritten:expectedTotalBytes:` up to but not including the last call
-- ** 15 seconds ** for last last call to  `NSURLConnectionDownloadDelegate ->onnection:didWriteData:totalBytesWritten:expectedTotalBytes:`
-- **180 seconds ** for call to `NSURLConnectionDownloadDelegate -> connectionDidFinishDownloading:destinationURL`
+- **30 seconds** for `UIApplicationDelegate -> application:didReceiveRemoteNotification:fetchCompletionHandler:`
+- **40 seconds** shared repeated calls to `NSURLConnectionDownloadDelegate ->onnection:didWriteData:totalBytesWritten:expectedTotalBytes:` up to but not including the last call
+- **15 seconds** for last last call to  `NSURLConnectionDownloadDelegate ->onnection:didWriteData:totalBytesWritten:expectedTotalBytes:`
+- **180 seconds** for call to `NSURLConnectionDownloadDelegate -> connectionDidFinishDownloading:destinationURL`
 
 Results of experimentation when the application is launched by a remote push notification different results:
 - **Infinite** in total for call to `UIApplicationDelegate -> application:didFinishLaunchingWithOptions:`
