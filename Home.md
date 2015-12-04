@@ -38,13 +38,13 @@ Once the `notify.py` file has been configured correctly a run of the program loo
 
 As a result of running the program a notification will be sent to the iOS app `edu.stonehill.Newsstand` running on your iOS device.  Outside of the app, you can use the iOS Notification center to view and manage the remote notifications.
 
-<img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskRemoteNotificationExample/Screenshot.png" height=500/>
+<img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskNewsstandExample/Screenshot.png" height=500/>
 
 ### Running the iOS app
 
 The xcode project should be imported into xcode and can be run from xcode (lots of good debugging feedback) or standalone after deployed to an iOS device. After downloading, building, deploying, and running the project you will see a simple UI:
 
-<img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskRemoteNotificationExample/ScreenshotII.png" height=500/>
+<img src="http://www.stonehill.edu/compsci/bdugan/LongRunningNewsstandExample/ScreenshotII.png" height=500/>
 
 - `Magazine Issue X`: an issue of the magazine that can be downloaded from the issue server.  The issue has a status of:
   - `TAP TO DOWNLOAD` - the issue has not been downloaded to the iOS device, tapping the issue will start the download
