@@ -4,6 +4,8 @@ A minimized project that demonstrates how use Apple Push Notifications as remote
 - a python webserver program run on a host accessible to your iOS device
 - an xcode project that will be deployed and run on your iOS device
 
+The project was derived and updated from a tutorial by Viggiosoft that can be found [here](http://www.viggiosoft.com/blog/blog/2011/10/17/ios-newsstand-tutorial/).
+
 ### Configuring python webserver program
 
 The webserver program `notify.py` needs a great deal of customization to work:
@@ -95,7 +97,24 @@ In addition the following output will appear in the console:
          }
     )
 
-Now follow these steps:
+At this point none of the issues of the magazine have been downloaded to the iOS device.  Tap on `Magazine Issue 2` to download a large issue.  While the application is in the foreground, a progress bar will track the progress of the download.  When the download is complete, the status of the issue will change to `TAP TO READ`.  The download as a **foreground** task invokes the following methods:
+- `NSURLConnectionDownloadDelegate -> connection:didWriteData:totalBytesWritten:expectedTotalBytes:`
+- `NSURLConnectionDownloadDelegate -> connectionDidFinishDownloading:destinationURL:`
+
+as evidenced by this console output:
+
+    2015-12-04 14:00:30.909 Newsstand[1055:39602] NOTE: REMINDSMA not using NSSearchPathForDirectoriesInDomains
+    2015-12-04 14:00:34.084 Newsstand[1055:39602] -[StoreViewController connection:didWriteData:totalBytesWritten:expectedTotalBytes:]: [Active]:Infinite,  downloaded [220096] bytes of [6615413] or 0.033 percent
+    2015-12-04 14:00:34.713 Newsstand[1055:39602] -[StoreViewController connection:didWriteData:totalBytesWritten:expectedTotalBytes:]: [Active]:Infinite,  downloaded [560376] bytes of [6615413] or 0.085 percent
+    2015-12-04 14:00:35.301 Newsstand[1055:39602] -[StoreViewController connection:didWriteData:totalBytesWritten:expectedTotalBytes:]: [Active]:Infinite,  downloaded [1049800] bytes of [6615413] or 0.159 percent
+    2015-12-04 14:00:35.971 Newsstand[1055:39602] -[StoreViewController connection:didWriteData:totalBytesWritten:expectedTotalBytes:]: [Active]:Infinite,  downloaded [1613072] bytes of [6615413] or 0.244 percent
+    2015-12-04 14:00:36.516 Newsstand[1055:39602] -[StoreViewController connection:didWriteData:totalBytesWritten:expectedTotalBytes:]: [Active]:Infinite,  downloaded [2280600] bytes of [6615413] or 0.345 percent
+    2015-12-04 14:00:37.152 Newsstand[1055:39602] -[StoreViewController connection:didWriteData:totalBytesWritten:expectedTotalBytes:]: [Active]:Infinite,  downloaded [3237728] bytes of [6615413] or 0.489 percent
+    2015-12-04 14:00:37.756 Newsstand[1055:39602] -[StoreViewController connection:didWriteData:totalBytesWritten:expectedTotalBytes:]: [Active]:Infinite,  downloaded [4452600] bytes of [6615413] or 0.673 percent
+    2015-12-04 14:00:38.341 Newsstand[1055:39602] -[StoreViewController connection:didWriteData:totalBytesWritten:expectedTotalBytes:]: [Active]:Infinite,  downloaded [5983136] bytes of [6615413] or 0.904 percent
+    2015-12-04 14:00:38.869 Newsstand[1055:39602] -[StoreViewController connectionDidFinishDownloading:destinationURL:]: [Active]:Infinite, download complete... file is being copied to /var/mobile/Containers/Data/Application/CCD974ED-F53D-420D-BA19-F885ED0466DE/Library/Caches/Newsstand/5EE7646A-0BBF-465D-903D-8AE5B7ACAC48/magazine.pdf
+
+Now follow these steps to put the iOS application in the background AND send it a remote notification via Apple's Push Notification Service:
 - copy and paste the token displayed to the variable `token_hex` in the webserver program `notify.py`
 - make sure that the `...Cert.pem` and `...Key.pem` files have been properly configured and placed in the same directory as `notify.py`
 - place the iOS app in the background (e.g. via the home button on the iOS device)
@@ -103,22 +122,23 @@ Now follow these steps:
 
 You will see the following iOS app console output (the `notify.py` console output was described earlier):
 
-    2015-11-23 16:42:33.569 LongRunningTaskRemoteNotificationExample[530:181891] -[AppDelegate application:didFinishLaunchingWithOptions:]
-    2015-11-23 16:42:33.618 LongRunningTaskRemoteNotificationExample[530:181891] -[AppDelegate application:didRegisterForRemoteNotificationsWithDeviceToken:]: Copy this token to your server: <7a82c036 1064752d e1c0ba39 a1c1c109 91832ea4 402e6933 1dcfa8d8 bd244fd9>
-    2015-11-23 16:42:33.620 LongRunningTaskRemoteNotificationExample[530:181891] -[AppDelegate applicationDidBecomeActive:]
-    2015-11-23 16:48:45.334 LongRunningTaskRemoteNotificationExample[530:181891] -[AppDelegate applicationWillResignActive:]
-    2015-11-23 16:48:48.241 LongRunningTaskRemoteNotificationExample[530:181891] -[AppDelegate applicationDidEnterBackground:]
-    2015-11-23 16:49:09.056 LongRunningTaskRemoteNotificationExample[530:181891] State: Background, BackgroundTimeRemaining: 29.955943
-    2015-11-23 16:49:09.057 LongRunningTaskRemoteNotificationExample[530:181891] -[AppDelegate application:didReceiveRemoteNotification:fetchCompletionHandler:]: {
+    2015-12-04 14:08:31.296 Newsstand[1055:39602] -[AppDelegate applicationWillResignActive:]: [Active]:Infinite
+    2015-12-04 14:08:31.897 Newsstand[1055:39602] -[AppDelegate applicationDidEnterBackground:]: [Background]:Infinite
+    2015-12-04 14:08:39.729 Newsstand[1055:39602] -[AppDelegate application:didReceiveRemoteNotification:fetchCompletionHandler:]: [Background]:29.972828(s), {
         aps =     {
             alert = "Watson, come here I need you.";
             badge = 1;
             "content-available" = 1;
         };
     }
+    2015-12-04 14:08:39.731 Newsstand[1055:39602] -[AppDelegate doBackgroundDownload]: [Background]:29.970831(s)
+    2015-12-04 14:08:41.421 Newsstand[1055:39602] -[StoreViewController connection:didWriteData:totalBytesWritten:expectedTotalBytes:]: [Background]:38.275029(s),  downloaded [350416] bytes of [6615413] or 0.053 percent
+    2015-12-04 14:08:47.016 Newsstand[1055:39602] -[StoreViewController connection:didWriteData:totalBytesWritten:expectedTotalBytes:]: [Background]:14.811118(s),  downloaded [6358168] bytes of [6615413] or 0.961 percent
+    2015-12-04 14:08:47.041 Newsstand[1055:39602] -[StoreViewController connectionDidFinishDownloading:destinationURL:]: [Background]:179.785491(s), download complete... file is being copied to /var/mobile/Containers/Data/Application/CCD974ED-F53D-420D-BA19-F885ED0466DE/Library/Caches/Newsstand/34BEF518-8B72-4CE3-89DE-66AE7F89EB57/magazine.pdf
 
-
-Results of experimentation show that an iOS app that processes a remote push notification in the background has **30 seconds** from the moment `UIApplicationDelegate -> application:didReceiveRemoteNotification:fetchCompletionHandler:` is invoked to process the remote notification.
+Results of experimentation show that an when an iOS app is in the background and processes a remote push notification:
+- ** 30 seconds ** for `UIApplicationDelegate -> application:didReceiveRemoteNotification:fetchCompletionHandler:`
+- ** 
 
 If the app processes the remote push notification in the foreground OR is launched when the user taps on a remote push notification in the iOS notification center, then the app's user interface is updated with a new status and a string version of the notification:
 
